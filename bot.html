@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HCO Chat Bot</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="bot.css">
+</head>
+<body>
+  <div class="container">
+    <div class="chat-header">
+      <h2><i class="fas fa-robot"></i> HCO Chat Assistant</h2>
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span>Online</span>
+      </div>
+    </div>
+
+    <div id="chatbox">
+      <div class="bot-message">
+        <div class="message-content">
+          <div class="message-sender">HCO Bot</div>
+          <div class="message-text">Hello! Type 'menu' to see available options.</div>
+          <div class="message-time">Just now</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-container">
+      <input id="userInput" type="text" placeholder="Type your message here..." autocomplete="off">
+      <button id="sendBtn"><i class="fas fa-paper-plane"></i> Send</button>
+    </div>
+
+    <div class="help-section">
+      <div class="help-title"><i class="fas fa-info-circle"></i> Quick Guide</div>
+      <ul class="help-list">
+        <li>Type <code>menu</code> to see all commands</li>
+        <li>Select a menu item to get information</li>
+        <li>Press Send button or Enter key</li>
+      </ul>
+    </div>
+
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+  </div>
+
+  <script src="bot.js"></script>
+</body>
+</html>

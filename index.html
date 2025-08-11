@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Auth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="auth-box">
+  <h2 id="form-title">Sign In</h2>
+
+  <input type="text" id="signup-name" placeholder="Full Name" style="display:none;">
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+
+  <p id="forgot-text"><a href="#" onclick="toggleForgotPassword()">Forgot password?</a></p>
+
+  <button id="auth-btn" onclick="handleAuth()">Login</button>
+
+  <div id="message-box" class="message-box" style="display:none;"></div>
+
+  <p>
+    <span id="toggle-msg">Don't have an account?</span>
+    <a href="#" id="toggle-link" onclick="toggleForm()">Sign up</a>
+  </p>
+</div>
+
+<div class="container" id="welcome-box" style="display:none;">
+  <h2>Welcome, <span id="username"></span> 🎉</h2>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>

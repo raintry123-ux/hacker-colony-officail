@@ -1,0 +1,253 @@
+/* Cyberpunk-inspired styling */
+:root {
+  --primary: #00ff88;
+  --secondary: #00a55a;
+  --dark: #0a0a0a;
+  --darker: #050505;
+  --light: #f0f0f0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  color: var(--light);
+  background: linear-gradient(to right, var(--darker), var(--dark)),
+              url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80") center/cover no-repeat;
+  background-attachment: fixed;
+  background-blend-mode: overlay;
+  line-height: 1.6;
+}
+
+/* Typing animation for headings */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: rgba(10, 10, 10, 0.7);
+  border-bottom: 1px solid var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--primary), transparent);
+  animation: scanline 4s linear infinite;
+}
+
+@keyframes scanline {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 3.5s steps(40, end);
+  border-right: 3px solid var(--primary);
+}
+
+.hero p {
+  margin: 10px 0;
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero .highlight {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* Features Section */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 30px;
+}
+
+.box {
+  background: rgba(20, 20, 20, 0.8);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+  width: 300px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.box::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  z-index: -1;
+  background: linear-gradient(45deg, var(--primary), var(--secondary), var(--primary));
+  background-size: 200%;
+  animation: gradient 3s ease infinite;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
+}
+
+.box:hover::before {
+  opacity: 0.3;
+}
+
+.box h2 {
+  color: var(--primary);
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.box p {
+  font-size: 0.95rem;
+}
+
+/* About Section */
+.about {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  background: rgba(15, 15, 15, 0.7);
+  border-top: 1px solid rgba(0, 255, 136, 0.3);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.about h2 {
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+.about p {
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+/* Footer Section */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  background: rgba(10, 10, 10, 0.8);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--primary);
+}
+
+footer a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.social-links {
+  margin: 20px 0;
+}
+
+.social-links a {
+  display: inline-block;
+  margin: 0 10px;
+  font-size: 1.5rem;
+  color: var(--light);
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--primary);
+}
+
+.credits {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: #777;
+}
+
+/* Terminal-like effect */
+.terminal {
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--primary);
+  border-radius: 5px;
+  padding: 15px;
+  margin: 20px auto;
+  max-width: 700px;
+  font-family: 'Courier New', monospace;
+  position: relative;
+}
+
+.terminal::before {
+  content: "HackersColony-Terminal";
+  position: absolute;
+  top: -12px;
+  left: 10px;
+  background: var(--dark);
+  padding: 0 10px;
+  font-size: 0.8rem;
+  color: var(--primary);
+}
+
+.terminal p {
+  margin: 5px 0;
+  color: var(--primary);
+}
+
+.terminal p::before {
+  content: "> ";
+  color: var(--secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 1.8rem;
+    animation: none;
+    border-right: none;
+    white-space: normal;
+  }
+  
+  .box {
+    width: 100%;
+  }
+  
+  .features {
+    padding: 20px 10px;
+    gap: 20px;
+  }
+}
